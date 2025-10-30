@@ -1,0 +1,24 @@
+{
+  "emit_freq": "1min",
+  "horizons_min": [
+    1,
+    15,
+    30,
+    60,
+    120,
+    240
+  ],
+  "window_past_min": 240,
+  "window_stride_min": 5,
+  "splits": {
+    "val_month": 7,
+    "test_months": [
+      8,
+      9
+    ]
+  },
+  "training": {
+    "epochs": 25,
+    "early_stop_patience": 5
+  }
+}

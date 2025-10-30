@@ -1,0 +1,76 @@
+{
+  "intended_use": "Advisory soft sensor for minute-/hour-ahead silica forecasts in flotation.",
+  "data": {
+    "source": "Kaggle Quality Prediction in a Mining Process",
+    "emit_freq": "1min",
+    "horizons_min": [
+      1,
+      15,
+      30,
+      60,
+      120,
+      240
+    ]
+  },
+  "model": {
+    "name": "MR-FLOTSS",
+    "components": [
+      "ProcessGraphEncoder",
+      "Diagonal+LowRank SSM",
+      "FusionDecoder",
+      "Conformal intervals"
+    ],
+    "physics_constraints": [
+      "monotonicity(feed silica \u2265 0 effect)",
+      "smoothness(second-diff)"
+    ]
+  },
+  "metrics_test_mean": {
+    "1": {
+      "MAE": 0.8153507322072983,
+      "RMSE": 1.019135044142604,
+      "R2": -257751095705.92133,
+      "Coverage": 0.7669166666666667,
+      "MeanIntervalWidth": 2.541048288345337
+    },
+    "15": {
+      "MAE": 0.8164012867957353,
+      "RMSE": 1.0197286162525416,
+      "R2": -257329306009.92227,
+      "Coverage": 0.7679166666666666,
+      "MeanIntervalWidth": 2.547666072845459
+    },
+    "30": {
+      "MAE": 0.8175540652126074,
+      "RMSE": 1.0192216012626887,
+      "R2": -255385219891.5226,
+      "Coverage": 0.7708333333333333,
+      "MeanIntervalWidth": 2.55206298828125
+    },
+    "60": {
+      "MAE": 0.821145087480545,
+      "RMSE": 1.0219740625470877,
+      "R2": -255957847245.12744,
+      "Coverage": 0.7707499999999999,
+      "MeanIntervalWidth": 2.550569772720337
+    },
+    "120": {
+      "MAE": 0.8286504607647658,
+      "RMSE": 1.0298757527023554,
+      "R2": -255813930189.17154,
+      "Coverage": 0.7605,
+      "MeanIntervalWidth": 2.524404287338257
+    },
+    "240": {
+      "MAE": 0.8543540850281716,
+      "RMSE": 1.051854458451271,
+      "R2": -268187037696.4461,
+      "Coverage": 0.7578333333333334,
+      "MeanIntervalWidth": 2.527268171310425
+    }
+  },
+  "risk_notes": [
+    "Predictions must not autonomously change set-points.",
+    "Validate under plant regime shifts before automation."
+  ]
+}
